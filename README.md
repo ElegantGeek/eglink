@@ -1,10 +1,10 @@
 # eglink
-> EG Link 连接调度 skill：只做调度，把连接类请求派给 easytier-mesh / adbd / mmcp 三个独立 skill
+> EG Link 连接调度 skill：只做调度——easytier-mesh 是前提，先走它连上，再派 adbd / mmcp
 
 ## 功能
-- 派活：局域网 / 内网 / 组网 → easytier-mesh；ADB / 无线调试 → adbd；MT 管理器 MCP → mmcp
-- 流程：定去向 → 转交 → 换人（链路 / 网络不通交 easytier-mesh）→ 回报 → 状态总览
-- 红线：没确认通不说通；用户点名了哪个 skill 就直接用那个
+- 前提：所有设备连接先走 easytier-mesh（`E`）走通，再派 adbd（`D`）/ mmcp（`M`）
+- 派活：局域网 / 内网 / 组网 → easytier-mesh；ADB / 无线调试 → easytier-mesh → adbd；MT 管理器 MCP → easytier-mesh → mmcp
+- 红线：`E` 不通不许派 `D` / `M`；没确认通不说通
 
 ## 技术栈 / 目录
 - 技术栈：Markdown、Agent Skills
