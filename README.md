@@ -5,7 +5,8 @@
 - 前提：所有设备连接先走 easytier-mesh（`E`）走通，再派 adbd（`D`）/ eginstall（`I`）/ mmcp（`M`）
 - 派活：局域网 / 内网 / 组网 → easytier-mesh；ADB / 无线调试 → easytier-mesh → adbd；装 APK / 设备部署 → easytier-mesh → adbd → eginstall；MT 管理器 MCP / 反编译 / 改手机 APK → easytier-mesh → mmcp
 - `M` 唤醒：mmcp 报 MT MCP 连不上 / 拒连 → 经 adbd 连上 ADB → 经 ADB 唤起 MT 管理器 → 回 mmcp 重试一次
-- 红线：`E` 不通不许派 `D` / `I` / `M`；`D` 不通不许派 `I`；`M` 唤醒只走一次；没确认通不说通
+- 放行门禁：只有 `E` 结论「通」才往下一段派（`E` 降级 / 不通 → 如实报并停，用户明确要求继续除外）；`E` 给 `local_bind` 时交给 `adbd connect --target <地址>`
+- 红线：`E` 不通 / 降级不许派 `D` / `I` / `M`（用户明确要求继续除外）；`D` 不通不许派 `I`；`M` 唤醒只走一次；没确认通不说通
 
 ## 技术栈 / 目录
 - 技术栈：Markdown、Agent Skills
