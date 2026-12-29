@@ -1,10 +1,10 @@
 ---
 name: eglink
-description: "V3.5.0 · EG Link 连接调度：只做调度——所有设备连接（组网 / ADB / MT 管理器 MCP）先走 easytier-mesh（前提）连上，再派 adbd / mmcp；装 APK 经连上的 ADB 派 eginstall；手机 APK 反编译 / 逆向 / 改 APK 走 E → M，M 连不上经 D 的 ADB 唤起 MT 管理器再回 M 重试；只有 E 结论「通」才往下派（E 降级 / 不通就如实报并停）；E 给 local_bind 时交给 D；定先后、如实报；不抄四个 skill 的内容与步骤。触发词：EG Link、eglink、EG 连接、统一连接、连接调度、连接设备、帮我连一下手机、连不上、连接状态、都连上了吗、装 APK、手机 APK 反编译、安卓应用反编译、安卓软件反编译、APK 反编译、反编译安装包、手机 APK 逆向、改手机 APK。仅当用户要连设备（组网 / ADB / MT 管理器 MCP）、装 APK、反编译或改手机 APK、或查连接状态时用；不用于普通网络排障，不用于电脑本地或云端文件。"
+description: "V3.6.0 · EG Link 连接调度：只做调度——设备连接（组网 / ADB / MT 管理器 MCP）先走 easytier-mesh（前提）连上，再派 adbd / mmcp；装 APK 经连上的 ADB 派 eginstall；手机 APK 反编译 / 逆向 / 改 APK 走 E → M，M 连不上经 D 的 ADB 唤起 MT 管理器再回 M 重试；MCP 接入 / MCP 配置 / 客户端配置 / 端口校验与端口档案派 mcp-link（L），需要先连设备则 E → D 打通再 L；只有 E 结论「通」才往下派（E 降级 / 不通就如实报并停）；E 给 local_bind 时交给 D；定先后、如实报；不抄五个 skill 的内容与步骤。触发词：EG Link、eglink、EG 连接、统一连接、连接调度、连接设备、帮我连一下手机、连不上、连接状态、都连上了吗、装 APK、手机 APK 反编译、安卓应用反编译、安卓软件反编译、APK 反编译、反编译安装包、手机 APK 逆向、改手机 APK、MCP 接入、配置 MCP、MCP 端口校验、MCP 端口档案、MCP Link、mcp-link。仅当用户要连设备（组网 / ADB / MT 管理器 MCP）、配置 / 接入 MCP 与端口校验、装 APK、反编译或改手机 APK、或查连接状态时用；不用于普通网络排障，不用于电脑本地或云端文件。"
 metadata:
-  version: "3.5.0"
+  version: "3.6.0"
   category: "workflow"
-  tags: "link, connection, dispatch, easytier, adbd, mmcp, eginstall"
+  tags: "link, connection, dispatch, easytier, adbd, mmcp, eginstall, mcp"
   owner: "ElegantGeek"
 ---
 
@@ -18,6 +18,7 @@ metadata:
 - `D` = adbd
 - `I` = eginstall
 - `M` = mmcp
+- `L` = mcp-link
 
 ## 派活
 
@@ -27,11 +28,12 @@ metadata:
 | ADB / 无线调试 / 连手机 ADB | `E` → `D` |
 | 装 APK / 设备部署 | `E` → `D` → `I` |
 | MT 管理器 MCP / `mt_*` / 反编译 / 改手机 APK | `E` → `M` |
+| 配置 MCP / 接入 MCP / MCP 客户端配置 / 端口校验与档案 | `L`（需要先连设备则 `E` → `D` → `L`） |
 
 ## 流程
 
-1. **先走 `E`**：按 easytier-mesh 的流程把 `E` 走完——`E` 是 `D` / `I` / `M` 的前提。出口：`E` 结论「通」→ 第 2 步；「降级」/「不通」/ 阻塞 → 把 `E` 的结论与原因如实报给用户，结束（不派下一段；用户明确要求继续的除外）。只问“连接状态 / 都通吗” → 第 6 步。
-2. **定顺序**：按「派活」定要走的顺序（`E` 已走，从下一段起；装 APK 即 `D` → `I`；多条按表逐行串接）；空 → 结束；判不出 → 问用户并停。出口：顺序已定 → 第 3 步。
+1. **先走 `E`**：按 easytier-mesh 的流程把 `E` 走完——`E` 是 `D` / `I` / `M` 的前提；只走 `L` 且无需设备链路 → 直接第 2 步。出口：`E` 结论「通」→ 第 2 步；「降级」/「不通」/ 阻塞 → 把 `E` 的结论与原因如实报给用户，结束（不派下一段；用户明确要求继续的除外）。只问“连接状态 / 都通吗” → 第 6 步。
+2. **定顺序**：按「派活」定要走的顺序（`E` 已走，从下一段起；只走 `L` 从 `L` 起；装 APK 即 `D` → `I`；多条按表逐行串接）；空 → 结束；判不出 → 问用户并停。出口：顺序已定 → 第 3 步。
 3. **逐段转交**：取下一段 skill，读它的 SKILL.md，按它的流程走（它是执行者，一律照它）；`E` 给了 `local_bind` 且下一段是 `D` → 把 `local_bind` 当接入目标交给 `D`（`adbd connect --target <地址>`）。出口：成了 → 还有下一段就回第 3 步，没有 → 第 5 步；不成：`M` 报 MT MCP 连不上 / 拒连 → 第 4 步，其他 → 第 5 步按失败报。
 4. **`M` 唤醒**：派 `D` 把 ADB 连上 → 经 ADB 唤起 MT 管理器（其 MCP 开关没开就请用户开）→ 回 `M` 重试一次。出口：`M` 通 → 回第 3 步转交 `M` 走完；`D` 不成或 `M` 仍不通 → 第 5 步按失败报。
 5. **回报**：交给谁、结果如何（多通道逐条列）。出口：结束。
