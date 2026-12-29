@@ -1,8 +1,8 @@
 ---
 name: eglink
-description: "V3.6.0 · EG Link 连接调度：只做调度——设备连接（组网 / ADB / MT 管理器 MCP）先走 easytier-mesh（前提）连上，再派 adbd / mmcp；装 APK 经连上的 ADB 派 eginstall；手机 APK 反编译 / 逆向 / 改 APK 走 E → M，M 连不上经 D 的 ADB 唤起 MT 管理器再回 M 重试；MCP 接入 / MCP 配置 / 客户端配置 / 端口校验与端口档案派 mcp-link（L），需要先连设备则 E → D 打通再 L；只有 E 结论「通」才往下派（E 降级 / 不通就如实报并停）；E 给 local_bind 时交给 D；定先后、如实报；不抄五个 skill 的内容与步骤。触发词：EG Link、eglink、EG 连接、统一连接、连接调度、连接设备、帮我连一下手机、连不上、连接状态、都连上了吗、装 APK、手机 APK 反编译、安卓应用反编译、安卓软件反编译、APK 反编译、反编译安装包、手机 APK 逆向、改手机 APK、MCP 接入、配置 MCP、MCP 端口校验、MCP 端口档案、MCP Link、mcp-link。仅当用户要连设备（组网 / ADB / MT 管理器 MCP）、配置 / 接入 MCP 与端口校验、装 APK、反编译或改手机 APK、或查连接状态时用；不用于普通网络排障，不用于电脑本地或云端文件。"
+description: "V3.6.1 · EG Link 连接调度：只做调度——设备连接（组网 / ADB / MT 管理器 MCP）先走 easytier-mesh（前提）连上，再派 adbd / mmcp；装 APK 经连上的 ADB 派 eginstall；手机 APK 反编译 / 逆向 / 改 APK 走 E → M，M 连不上经 D 的 ADB 唤起 MT 管理器再回 M 重试；MCP 接入 / MCP 配置 / 客户端配置 / 端口校验与端口档案派 mcp-link（L），需要先连设备则 E → D 打通再 L；只有 E 结论「通」才往下派（E 降级 / 不通就如实报并停）；E 给 local_bind 时交给 D；定先后、如实报；不抄五个 skill 的内容与步骤。触发词：EG Link、eglink、EG 连接、统一连接、连接调度、连接设备、帮我连一下手机、连不上、连接状态、都连上了吗、装 APK、手机 APK 反编译、安卓应用反编译、安卓软件反编译、APK 反编译、反编译安装包、手机 APK 逆向、改手机 APK、MCP 接入、配置 MCP、MCP 端口校验、MCP 端口档案、MCP Link、mcp-link。仅当用户要连设备（组网 / ADB / MT 管理器 MCP）、配置 / 接入 MCP 与端口校验、装 APK、反编译或改手机 APK、或查连接状态时用；不用于普通网络排障，不用于电脑本地或云端文件。"
 metadata:
-  version: "3.6.0"
+  version: "3.6.1"
   category: "workflow"
   tags: "link, connection, dispatch, easytier, adbd, mmcp, eginstall, mcp"
   owner: "ElegantGeek"
@@ -41,7 +41,7 @@ metadata:
 
 ## 红线
 
-- `E` 不通 / 降级不许派 `D` / `I` / `M`（用户明确要求继续的除外）；`D` 不通不许派 `I`。
+- `E` 不通 / 降级不许派 `D` / `I` / `M`（用户明确要求继续的除外）；`D` 不通不许派 `I`；需设备链路的 `L` 同理（`E` 通才派、`D` 不通不派）。
 - `M` 唤醒只走一次（`D` 连 ADB → 唤起 MT → 回 `M` 重试）；还不行就按失败报。
 - 每段转交前先告知用户要走哪段；段落失败 / 卡住立刻报阶段 + 原因，不静默等。
 - 没确认通不说通；一条通 ≠ 其他也通。
